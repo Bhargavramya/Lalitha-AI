@@ -1,0 +1,19 @@
+READ YOUR IPHONE NOTIFICATIONS ALOUD ON THE PC/MAC (free, iPhone Shortcuts)
+=========================================================================
+What works: SMS / iMessage, and email from chosen senders. (Apple does not let any app read
+WhatsApp notifications automatically - for WhatsApp, open WhatsApp Web/Desktop and use the
+screen watcher: "tell me when <name> appears".)
+
+Setup on the iPhone (same Wi-Fi as the computer):
+1. Shortcuts app > Automation > + > Message.
+   Sender: choose people (or leave any) > Run Immediately > Next > New Blank Automation.
+2. Add action "Get Contents of URL":
+     URL:     http://<PC address>:8765/api/notify    (address shown in Lalitha > Menu > Phone access)
+     Method:  POST
+     Headers: X-Lalitha-PIN  =  your Lalitha phone PIN
+     Request Body: JSON
+        app    = Message
+        sender = (tap and choose Shortcut Input > Sender)
+        text   = (choose Shortcut Input > Content)
+3. Done. Test by sending yourself a message. Lalitha says "Message from Ravi: ..."
+Turn reading off: "quiet mode on" (shows on screen only). Quiet hours 10 pm - 7 am are automatic.

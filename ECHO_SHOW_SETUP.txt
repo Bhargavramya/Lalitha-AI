@@ -1,0 +1,45 @@
+LALITHA + ECHO SHOW 11  (all free, about 15 minutes once)
+=========================================================
+What you get
+- "Alexa, open my Lalitha"           -> Lalitha's dashboard on the Echo Show screen (time, events, reminders, weather)
+- "Alexa, ask my Lalitha what's on tomorrow" / "...how many days to Radisson" / "...remind me at 5 pm to call Ravi"
+- "Alexa, ask my Lalitha for updates" -> alerts you missed (reminders, intruder, reports)
+- Lalitha announces important alerts on all your Echos ("Alexa, announce ...")
+- Lalitha controls the Echo for you: "announce dinner is ready", "echo volume 5", "play old Telugu songs on echo",
+  "stop the echo", "show the dashboard on echo", "repeat to Alexa" (if the Echo didn't hear)
+
+A. SECURE LINK (Tailscale Funnel - gives the PC a fixed https address for Alexa only)
+   1. Install Tailscale on the PC (tailscale.com/download) and sign in. Skip if done for "remote access".
+   2. Double-click  setup_alexa_link.bat  in the Lalitha folder.
+      The first time it shows a web link: open it, click Enable (HTTPS and Funnel), then run the file again.
+   3. Copy the address it shows, like https://desktop-abc.tail1234.ts.net , and add /alexa at the end.
+   Only Lalitha's Alexa door (port 8766) is shared. Your files and the phone app stay private.
+
+B. CREATE YOUR PRIVATE SKILL
+   1. Open developer.amazon.com/alexa/console/ask and sign in with the SAME Amazon account as your Echo Show.
+      (First time: fill the short free developer profile.)
+   2. Create Skill > Name: My Lalitha > Primary locale: English (IN) > Experience: Other > Model: Custom >
+      Hosting: Provision your own > Next > Start from scratch > Create skill.
+   3. Left menu: Interaction Model > JSON Editor > drag in  alexa_skill_model.json  from the Lalitha folder
+      (it appears after Lalitha starts once) > Save > Build skill.
+   4. Left menu: Endpoint > HTTPS > Default Region: paste your address ending in /alexa >
+      SSL: "My development endpoint has a certificate from a trusted certificate authority" > Save.
+   5. Left menu: Interfaces > turn on "Alexa Presentation Language" (tick Echo Show) > Save > Build skill.
+   6. Top: Test > "Skill testing is enabled in": Development.
+   7. On the Echo Show say: "Alexa, open my Lalitha". The dashboard appears. Done.
+
+SAFETY
+- Lalitha checks Amazon's digital signature on every request and only answers your own skill and your own
+  Amazon account (remembered from the first use).
+- Money, shutdown and security-off commands never work through Alexa - use the PC or the phone app.
+- Works while the PC is on and Lalitha is running.
+
+GOOD TO KNOW
+- Alexa waits only about 8 seconds. Quick commands answer at once; with the free Gemini key most questions
+  answer in time. If not, she says so: then say "Alexa, ask my Lalitha for the answer".
+- Alerts on the Echo use the PC speaker ("Alexa, announce ..."), so keep the Echo within 2-3 metres of the PC
+  speaker, PC volume 50% or more. Turn off: "echo alerts off". Quiet hours (10 pm-7 am) skip non-urgent alerts.
+- Settings (config.json): "alexa_wake_word" ("Alexa", "Echo", "Computer"), "alexa_wake_pause" (seconds, default 1.2),
+  "alexa_relay_speed" (default 0.92).
+- Dashboard in a browser instead: if your Echo Show has the Silk browser ("Alexa, open Silk"),
+  open <PC address>/echo (from "phone access") and enter the PIN.

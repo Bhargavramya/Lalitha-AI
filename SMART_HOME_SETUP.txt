@@ -1,0 +1,25 @@
+SMART HOME: TUYA / SMART LIFE DEVICES + ALEXA
+=============================================
+A) EASIEST - works today with any Alexa device ("Alexa relay")
+   Keep the PC/Mac speaker within hearing of your Echo. Say:
+     "Hey Jarvis, tell Alexa to turn off the hall light"
+     "Hey Jarvis, ask Alexa to play old Telugu songs"
+   Lalitha says "Alexa, ..." out loud in a clear voice and your Echo does it.
+   Any "turn on/off <device>" that Lalitha doesn't know directly is also passed to Alexa this way.
+
+B) DIRECT CONTROL (faster, silent) - Tuya / Smart Life plugs and bulbs (Wipro, Syska, Havells, ...)
+   One-time setup, about 20 minutes, free:
+   1. Make sure the devices work in the Smart Life (or Tuya Smart) app.
+   2. Create a free account at https://iot.tuya.com > Cloud > Create Cloud Project
+      (Data center: India; development method: Smart Home). Note the Access ID and Access Secret.
+   3. In the project: Devices > Link App Account > scan the QR code with the Smart Life app
+      (Me > top-right scan icon).
+   4. On the PC: open the Lalitha folder, click the address bar, type  cmd  and press Enter, then run:
+        .venv\Scripts\python -m tinytuya wizard
+      (Mac Terminal:  .venv/bin/python -m tinytuya wizard )
+      Paste the Access ID / Secret, region "in", say Yes to scan. It creates devices.json and
+      tinytuya.json in the Lalitha folder.
+   5. Restart Lalitha. Now say: "turn on the bedroom light", "fan off", "lights off",
+      "set the hall light to 40 percent". Device names = the names in your Smart Life app.
+   Note: the free Tuya cloud trial must be extended every 6 months (free, one click on iot.tuya.com).
+   Local control on your Wi-Fi keeps working without the cloud.

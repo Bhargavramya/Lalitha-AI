@@ -1,0 +1,26 @@
+JARVIS POWERS - what to say
+===========================
+Conversation mode ... after an answer she keeps listening ~5 s: just keep talking. "conversation mode off"
+Proactive alerts .... she speaks up: tomorrow's events (7 pm), meetings in 15 min, important emails,
+                      leads not followed up in 2 days, battery/disk. "alerts off", "quiet mode on"
+Protocols ........... "activate work protocol" / "initiate party protocol" / "good night protocol"
+                      "create protocol morning: open chrome, check my email, what's the weather"
+                      "list my protocols", "delete the party protocol"
+Voice ID ............ "learn my voice" (talk 15 s) -> responds only to you. "voice ID off"
+Voice control ....... "scroll down", "scroll up a lot", "scroll to the bottom", "page down",
+                      "press enter", "press tab 3 times", "copy", "paste", "undo", "save", "new tab",
+                      "close tab", "go back", "refresh", "minimize", "full screen", "switch window",
+                      "switch to Chrome", "type Hello Ravi, your quotation is ready",
+                      "click Send", "double click invoice", "right click the file"
+Dictation ........... "start dictation" -> click into any app and speak; "new line"; "stop dictation"
+Smart home .......... "turn on the bedroom light", "fan off", "lights off", "set hall light to 40 percent",
+                      "tell Alexa to play music"            (setup: SMART_HOME_SETUP.txt)
+Phone alerts ........ iPhone messages read aloud            (setup: PHONE_NOTIFICATIONS_SETUP.txt)
+Face ................ "learn my face", "face recognition on/off", "lock when I leave"
+                      -> greets you when you sit down (+ morning briefing), locks when you leave
+HUD ................. "HUD mode" = full-screen Iron Man dashboard. Esc to close.
+Gestures ............ "gestures on": open palm = play/pause, swipe = next/previous, fist = mute,
+                      thumbs up = okay
+Screen watcher ...... "tell me when Download complete appears", "watch this area" (drag a box),
+                      "tell me when the download finishes", "stop watching"
+All also in the chat panel: Tools > JARVIS powers.

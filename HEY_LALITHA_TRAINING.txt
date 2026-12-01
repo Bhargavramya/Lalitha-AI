@@ -1,0 +1,35 @@
+TRAIN YOUR OWN WAKE WORD: "Hey Lalitha"   (free, about 1 hour, mostly waiting)
+==========================================================================
+You need: a Google account, Chrome, and this PC. Nothing to install.
+
+1. On this PC open Chrome and go to:
+   https://colab.research.google.com/drive/1q1oe2zOyZp7UsB3jJiQ1IFn8z5YfjwEb?usp=sharing
+   (this is the official openWakeWord training notebook, free on Google Colab)
+
+2. Sign in with your Google account if asked.
+
+3. Top menu: Runtime > Change runtime type > choose "T4 GPU" > Save.
+   (free; makes training about 10x faster)
+
+4. Find the box called  target_word  and type:   hey lalitha
+   Tip: if the test voice says it wrongly, try  "hey la lee thaa"  instead,
+   press the small play button next to the sample to listen.
+
+5. Leave the other settings as they are. Top menu: Runtime > Run all.
+   If Google asks "Run anyway?" click Run anyway.
+   Wait 45-60 minutes. Keep the Chrome tab open (you can use other apps).
+
+6. At the end the notebook downloads a file like  hey_lalitha.onnx
+   (if it doesn't download by itself: left side folder icon > right-click the .onnx file > Download).
+
+7. Make a folder called  wake  inside your Lalitha folder (H:\Jarvis\wake)
+   and put the .onnx file in it.
+
+8. Right-click Lalitha's tray icon > Quit, then open Lalitha from the Desktop.
+   She will now wake up to "Hey Lalitha" (the status line shows the new phrase).
+
+If it wakes too easily or not enough: Settings (config.json) > "wake_threshold"
+(0.3 = easier to wake, 0.6 = stricter). To go back to "Hey Jarvis", remove the file from the wake folder.
+
+Or simply tell Claude "the wake word file is in Downloads" - with the Lalitha folder
+connected, Claude can put it in the right place for you.

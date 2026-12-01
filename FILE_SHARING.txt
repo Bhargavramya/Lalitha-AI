@@ -1,0 +1,28 @@
+SHARING FILES BETWEEN PC, MAC AND PHONES (free, stays on your Wi-Fi)
+===================================================================
+Lalitha now speaks the same language as your Lalitha Local Share app (and any LocalSend app).
+This PC shows up in Lalitha Local Share as "Lalitha PC" (the Mac as "Lalitha Mac").
+
+ANDROID / OTHER PC / MAC  (with Lalitha Local Share open, same Wi-Fi)
+  Phone -> PC:  in Lalitha Local Share pick the files, tap "Lalitha PC". Lalitha asks "Accept?" - say or type "yes".
+                (After the first yes, that device is trusted and files arrive without asking.)
+  PC -> phone:  "send the copied files to my phone"   (copy the files in File Explorer first, Ctrl+C)
+                "send the Radisson quotation to my phone"   "share this screenshot with my phone"
+                "send the last 5 photos to my phone"   "send the Radisson folder to my Mac"
+                Accept on the phone in Lalitha Local Share.
+  "show nearby devices" - who Lalitha can see.
+
+iPHONE  (no app needed - uses the Lalitha phone app)
+  iPhone -> PC: Lalitha app > PC tab > SHARE FILES > "Send files to PC" > pick photos/files (many at once).
+  PC -> iPhone: "send the copied files to my iPhone" (or any of the commands above with "iPhone").
+                It appears in Lalitha app > PC tab > FROM PC > Download, and you get a push alert (ntfy) you can tap.
+                Download links work for 7 days.
+
+WHERE FILES GO
+  Received files: Downloads\Lalitha Received   ("open received files")
+  Change it in config.json: "received_folder". Change the name others see: "share_name".
+
+IF A DEVICE DOESN'T SHOW UP
+  - Same Wi-Fi on both. Lalitha Local Share open on the phone.
+  - Windows asked about the firewall the first time? Choose Allow (private networks).
+  - If the Lalitha Local Share app is also running on this PC, both work; Lalitha just uses the next port.

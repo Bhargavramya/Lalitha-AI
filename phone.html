@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="{{NAME}}">
+<meta name="theme-color" content="#060d1a">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>{{NAME}}</title>
+<style>
+:root{--bg:#060d1a;--panel:#0a1426;--card:#0f1e36;--card2:#13284a;--text:#e6f6ff;--muted:#7aa3bf;--accent:#22d3ee;
+--accent2:#38bdf8;--you:#123a5c;--border:#1c4a6e;--danger:#ef4444;--warn:#fbbf24;--ok:#34d399;--r:14px;
+--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+@media (prefers-color-scheme:light){:root{--bg:#eef6fb;--panel:#fff;--card:#fff;--card2:#e6f1f8;--text:#0b2236;--muted:#4f6f86;
+--accent:#0891b2;--accent2:#0284c7;--you:#cdeefe;--border:#cfe3ef;--danger:#dc2626;--warn:#d97706}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,"Segoe UI",
+"Noto Sans Telugu",sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none;overflow:hidden}
+input,textarea{-webkit-user-select:text;user-select:text;font:inherit;font-size:16px}
+.msg .t{-webkit-user-select:text;user-select:text}
+button{font:inherit;border:0;border-radius:var(--r);min-height:44px;padding:0 14px;background:var(--card2);color:var(--text);
+cursor:pointer;transition:transform .08s}
+button:active{transform:scale(.95)}
+button.acc{background:var(--accent);color:#04121f;font-weight:600}
+button.danger{background:var(--danger);color:#fff;font-weight:600}
+button.ghost{background:transparent;color:var(--muted)}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header{padding:calc(var(--sat) + 10px) 16px 10px;display:flex;align-items:center;gap:10px;background:var(--panel);
+border-bottom:1px solid var(--border)}
+.reactor{width:34px;height:34px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;
+box-shadow:0 0 12px var(--accent);position:relative;flex:none}
+.reactor::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.reactor.busy{border-color:var(--warn);box-shadow:0 0 14px var(--warn);animation:spin 1s linear infinite}
+.reactor.busy::after{background:var(--warn)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.title{font-weight:700;letter-spacing:3px;color:var(--accent)}
+.sub{font:12px ui-monospace,Consolas,monospace;color:var(--muted)}
+main{flex:1;overflow:hidden;position:relative}
+.view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 16px;display:none}
+.view.on{display:block}
+#chatv{display:none;flex-direction:column;padding:0}
+#chatv.on{display:flex}
+#msgs{flex:1;overflow-y:auto;padding:12px 16px}
+.msg{margin:10px 0;max-width:88%}
+.msg .l{font:11px ui-monospace,Consolas,monospace;color:var(--muted);margin-bottom:3px}
+.msg .t{padding:10px 12px;border-radius:var(--r);background:var(--card);white-space:pre-wrap;word-wrap:break-word;
+border:1px solid var(--border)}
+.msg.you{margin-left:auto;text-align:right}.msg.you .t{background:var(--you);text-align:left}
+.msg.jarvis .l{color:var(--accent)}
+.msg .acts{margin-top:4px;display:flex;gap:6px}.msg .acts button{min-height:34px;font-size:13px;padding:0 10px}
+.sys{text-align:center;font:12px ui-monospace,Consolas,monospace;color:var(--muted);margin:10px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:38px;font-size:14px;border:1px solid var(--border);background:var(--card)}
+.bar{display:flex;gap:8px;padding:8px 16px 10px}
+.bar input{flex:1;min-height:46px;border-radius:var(--r);border:1px solid var(--border);background:var(--panel);color:var(--text);
+padding:0 14px;outline:none}
+.bar input:focus{border-color:var(--accent)}
+nav{display:flex;background:var(--panel);border-top:1px solid var(--border);padding-bottom:var(--sab)}
+nav button{flex:1;background:none;border-radius:0;color:var(--muted);font-size:11px;padding:0 2px;min-height:56px;display:flex;
+flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav button.on{color:var(--accent)}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:12px;margin:8px 0}
+.card .h{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.card .m{color:var(--muted);font-size:14px;margin-top:2px}
+.card .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.card .row button{min-height:40px;font-size:14px}
+.badge{font:12px ui-monospace,Consolas,monospace;font-weight:700;color:var(--accent);white-space:nowrap}
+.badge.soon{color:var(--warn)}.badge.today{color:var(--danger)}
+.search{width:100%;min-height:46px;border-radius:var(--r);border:1px solid var(--border);background:var(--panel);
+color:var(--text);padding:0 14px;outline:none;margin-bottom:4px}
+.fab{position:absolute;right:16px;bottom:16px;width:56px;height:56px;border-radius:50%;background:var(--accent);
+color:#04121f;font-size:28px;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:5}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-radius:20px 20px 0 0;padding:8px 16px
+calc(var(--sab) + 16px);z-index:21;transform:translateY(105%);transition:transform .22s;max-height:88vh;overflow-y:auto}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--border);margin:4px auto 8px}
+.sheet .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sheet .sh b{font-size:18px}
+.sheet label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.sheet input,.sheet textarea{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--border);background:var(--bg);
+color:var(--text);padding:10px 12px;outline:none}
+.sheet .err{color:var(--danger);font-size:13px;min-height:18px;margin-top:6px}
+.sheet .btns{display:flex;gap:10px;margin-top:12px}.sheet .btns button{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(var(--sab) + 80px);transform:translateX(-50%) translateY(20px);opacity:0;
+background:var(--card2);color:var(--text);padding:10px 16px;border-radius:24px;transition:.2s;z-index:30;display:flex;
+gap:12px;align-items:center;border:1px solid var(--border);max-width:90vw}
+#toast.on{opacity:1;transform:translateX(-50%)}
+#toast button{min-height:34px;background:var(--accent);color:#04121f}
+#login{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;align-items:center;justify-content:center;
+gap:16px;padding:24px;z-index:40}
+#login input{width:180px;text-align:center;font-size:28px;letter-spacing:10px;min-height:56px;border-radius:var(--r);
+border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none}
+.typing{color:var(--muted);font-size:13px;padding:0 16px;height:18px}
+.chead{display:flex;align-items:center;gap:8px;padding:8px 16px 0}
+.chead .ct{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chead button{min-height:36px;font-size:14px}
+.sec{font:12px ui-monospace,Consolas,monospace;font-weight:700;color:var(--muted);margin:16px 2px 4px;display:flex;
+justify-content:space-between;align-items:center}
+.sec.f{color:var(--accent)}.sec button{min-height:32px;font-size:12px;padding:0 10px}
+.crow{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;margin:6px 0;display:flex;gap:8px;align-items:center}
+.crow.cur{border-color:var(--accent)}
+.crow .cx{flex:1;min-width:0}.crow .ct{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cp{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow .cd{color:var(--muted);font-size:12px;white-space:nowrap}
+.crow button{min-height:36px;font-size:13px;padding:0 10px}
+.tools{display:flex;gap:8px;margin-bottom:6px}.tools input{flex:1}
+.tg{display:flex;align-items:center;gap:10px;min-height:40px;font-size:15px}
+.tg input{width:22px;height:22px;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.grid button{min-height:52px;font-size:14px;padding:0 6px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat div{background:var(--card2);border-radius:12px;padding:8px;text-align:center}
+.stat b{display:block;font:700 18px ui-monospace,Consolas,monospace;color:var(--accent)}.stat span{font-size:12px;color:var(--muted)}
+.viewer{width:100%;border-radius:var(--r);border:1px solid var(--border);display:block;margin-top:8px;background:#000}
+.frow{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:8px 10px;margin:6px 0}
+.frow .fx{flex:1;min-width:0}.frow .fn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frow .fm{font-size:12px;color:var(--muted)}
+.frow button{min-height:38px;font-size:13px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px}
+.crumb{font-size:13px;color:var(--muted);margin:4px 2px;word-break:break-all}
+.rc{position:fixed;inset:0;background:#000;z-index:35;display:none;flex-direction:column;padding:calc(var(--sat) + 6px) 8px calc(var(--sab) + 8px)}
+.rc.on{display:flex}.rc img{width:100%;flex:1;object-fit:contain;touch-action:manipulation}
+.rc .rb{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.rc .rb button{flex:1;min-height:42px;font-size:13px;padding:0 6px}
+.rc input{flex:3;min-height:42px;border-radius:12px;border:1px solid var(--border);background:var(--panel);color:var(--text);padding:0 10px}
+.upl{display:flex;gap:8px}.upl label{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:var(--r);
+background:var(--card2);font-size:14px;cursor:pointer;text-align:center;padding:0 8px}.upl input{display:none}
+.ver{font:11px ui-monospace,Consolas,monospace;color:var(--muted);margin-left:auto}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><div class="reactor" id="rx"></div><div><div class="title">{{NAME}}</div><div class="sub" id="st">CONNECTING ...</div></div>
+    <span class="ver">v{{VERSION}}</span></header>
+  <main>
+    <section class="view on" id="chatv">
+      <div class="chead"><span class="ct" id="ctitle">New chat</span><button id="newc">New chat</button></div>
+      <div id="msgs"></div>
+      <div class="typing" id="typing"></div>
+      <div class="chips">
+        <button data-q="morning briefing">Briefing</button>
+        <button data-q="what are my reminders">Reminders</button>
+        <button data-q="upcoming events">Events</button>
+        <button data-p="quotation for ">Quotation</button>
+        <button data-p="WhatsApp reply to a customer asking for ">WhatsApp reply</button>
+        <button data-p="18% GST on ">GST</button>
+        <button data-q="what's the weather">Weather</button>
+        <button data-p="remind me at ">Remind me</button>
+        <button data-p="note ">Note</button>
+        <button data-q="system status">PC status</button>
+      </div>
+      <form class="bar" id="f"><input id="in" placeholder="Type or use the keyboard mic..." autocomplete="off" enterkeyhint="send">
+        <button class="acc" aria-label="Send">Send</button></form>
+    </section>
+    <section class="view" id="chatsv">
+      <div class="tools"><input class="search" id="chs" placeholder="Search all chats..." type="search" style="margin:0">
+        <button id="newf">+ Folder</button></div>
+      <div id="chlist"></div>
+    </section>
+    <section class="view" id="custv">
+      <input class="search" id="cs" placeholder="Search name, phone, event..." type="search">
+      <div id="clist"></div>
+    </section>
+    <section class="view" id="evv"><div id="elist"></div></section>
+    <section class="view" id="memv">
+      <label class="tg"><input type="checkbox" id="mlearn"> Learn facts from my chats</label>
+      <label class="tg"><input type="checkbox" id="muse"> Use my other chats in replies</label>
+      <input class="search" id="ms" placeholder="Search memory..." type="search" style="margin-top:8px">
+      <div id="mlist"></div>
+    </section>
+    <section class="view" id="pcv">
+      <div class="sec f"><span>THIS PC</span><button id="pcref">Refresh</button></div>
+      <div class="stat" id="pcstat"><div><b>--</b><span>Battery</span></div><div><b>--</b><span>CPU</span></div><div><b>--</b><span>Memory</span></div></div>
+      <div class="m" id="pcapp" style="margin-top:6px;color:var(--muted);font-size:13px"></div>
+      <div class="grid">
+        <button data-a="lock">Lock PC</button><button id="shotb">Screenshot</button><button id="camb">Camera</button>
+        <button data-a="volume_down">Volume -</button><button data-a="volume_up">Volume +</button><button data-a="mute">Mute</button>
+        <button data-a="play_pause">Play / Pause</button><button id="speakb">Speak on PC</button><button data-a="diagnostics">Diagnostics</button>
+        <button id="updb">Update Lalitha</button>
+      </div>
+      <div class="grid"><button id="liveb">Live watch</button><button id="wcb">Webcam photo</button><button id="wc3">3 webcam photos</button><button id="rcb">Control screen</button>
+        <button id="clipg">Get PC clipboard</button><button id="clips">Send to PC clipboard</button><button id="awb">Keep awake</button></div>
+      <div id="viewer"></div>
+      <div class="sec"><span>BROWSE PC FILES</span><button id="brhome">Home</button></div>
+      <div class="crumb" id="crumb"></div>
+      <div id="blist"></div>
+      <div class="sec"><span>FIND MY FILES</span></div>
+      <form id="ff" class="tools" style="margin:0"><input class="search" id="fq" placeholder="e.g. radisson quotation pdf" type="search" style="margin:0"><button class="acc">Search</button></form>
+      <div id="flist"></div>
+      <div class="sec"><span>SHARE FILES</span><button id="inref">Refresh</button></div>
+      <div class="upl"><label>Send files to PC<input type="file" multiple id="sendf"></label></div>
+      <div class="m" id="sendmsg" style="font-size:13px;color:var(--muted);margin-top:6px"></div>
+      <div class="sec" style="margin-top:8px"><span>FROM PC</span></div>
+      <div id="inbox"></div>
+      <div class="sec"><span>SCAN AND RECORD</span></div>
+      <div class="upl"><label>Scan a bill<input type="file" accept="image/*" capture="environment" id="billf"></label>
+        <label>Voice note to tasks<input type="file" accept="audio/*,.m4a,.mp3,.wav,.aac" id="voicef"></label></div>
+      <div class="m" id="uplmsg" style="font-size:13px;color:var(--muted);margin-top:6px"></div>
+      <div class="sec"><span>I'M AT A VENUE</span></div>
+      <div id="venues"></div>
+      <div class="sec"><span>SECURITY</span></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr"><button id="intb">Intruder alert</button><button id="nightb">Night watch</button></div>
+      <div class="thumbs" id="secph"></div>
+      <div class="sec"><span>OPEN ON PC</span><button id="winb">Show</button></div>
+      <div id="wins"></div>
+      <div class="sec"><span>POWER AND SAFETY</span></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr"><button class="ghost" id="sdb">Shut down PC</button><button data-a="cancel_shutdown">Cancel shutdown</button></div>
+      <button class="ghost" id="emb" style="width:100%;margin-top:4px;color:var(--danger)">Emergency alert</button>
+      <div id="pcconf"></div>
+      <div class="m" style="font-size:12px;color:var(--muted);margin:14px 0 30px">Phone alerts (intruder, night watch, reports) come through the free ntfy app - topic: <b id="ptopic"></b></div>
+    </section>
+    <button class="fab" id="fab" style="display:none" aria-label="Add">+</button>
+  </main>
+  <nav>
+    <button class="on" data-v="chatv"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat</button>
+    <button data-v="chatsv"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Chats</button>
+    <button data-v="custv"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Customers</button>
+    <button data-v="memv"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>Memory</button>
+    <button data-v="pcv"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>PC</button>
+    <button data-v="evv"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Events</button>
+  </nav>
+</div>
+<div id="login"><div class="reactor"></div><b>{{NAME}}</b><div class="sub">Enter the PIN shown on your PC</div>
+  <input id="pin" inputmode="numeric" maxlength="4" autocomplete="one-time-code"><div class="sheet err" id="perr" style="position:static;transform:none;background:none;padding:0"></div></div>
+<div class="rc" id="live"><img id="liveimg" alt="Live camera"><div class="rb">
+<button id="livemic" class="acc">Sound: ON</button><button id="livesnap">Save photo</button><button id="livex" class="acc">Close</button></div>
+<div class="m" style="font-size:12px;color:var(--muted)">Silent on the PC. Note: the webcam light still turns on.</div>
+<audio id="liveaud" autoplay></audio></div>
+<div class="rc" id="rc"><img id="rcimg" alt="PC screen"><div class="rb"><input id="rct" placeholder="Type on the PC..." autocomplete="off"><button id="rcsend">Type</button></div>
+<div class="rb"><button data-k="enter">Enter</button><button data-k="backspace">Back</button><button data-k="esc">Esc</button><button data-k="tab">Tab</button><button id="rcmode">Tap: Click</button></div>
+<div class="rb"><button id="rcup">Scroll up</button><button id="rcdn">Scroll down</button><button id="rcwin">Start</button><button id="rcx" class="acc">Close</button></div></div>
+<div class="sheet-bg" id="sbg"></div>
+<div class="sheet" id="sheet"></div>
+<div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let after=0, view="chatv", custs=[], evs=[], streamEl=null;
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+async function api(p,b){const r=await fetch(p,b?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}:{});
+  if(r.status==401){showLogin();throw new Error("login")} const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||"Error"); return j}
+function toast(t,undo){const el=$("#toast");el.innerHTML=esc(t)+(undo?' <button id="ub">Undo</button>':"");el.classList.add("on");
+  if(undo) $("#ub").onclick=()=>{undo();el.classList.remove("on")}; clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("on"),undo?5000:2200)}
+function showLogin(){$("#login").style.display="flex";setTimeout(()=>$("#pin").focus(),50)}
+$("#pin").oninput=async e=>{if(e.target.value.length==4){try{await api("/api/login",{pin:e.target.value});$("#login").style.display="none";vib([20,40,20]);const nx=new URLSearchParams(location.search).get("next");if(nx&&nx.startsWith("/")&&!nx.startsWith("//")){location.href=nx;return}init()}
+  catch(x){$("#perr").textContent="Wrong PIN, try again";vib(200);e.target.value=""}}};
+const fd=iso=>{if(!iso)return"";const d=new Date(iso+"T00:00:00"),t=new Date();t.setHours(0,0,0,0);const n=Math.round((d-t)/864e5);
+  if(n==0)return"Today";if(n==1)return"Tomorrow";if(n==-1)return"Yesterday";
+  return d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",...(d.getFullYear()!=t.getFullYear()?{year:"numeric"}:{})}).replace(",","")};
+const phone=p=>p&&p.length==10?p.slice(0,5)+" "+p.slice(5):p||"";
+const wa=p=>"https://wa.me/91"+p;
+// ---------- chat
+function addMsg(it){const box=$("#msgs"),r=it.role,d=it.data;let h="";
+  if(r=="you") h=`<div class="msg you"><div class="l">YOU</div><div class="t">${esc(d)}</div></div>`;
+  else if(r=="jarvis"){const eg=it.engine=="online"?" · ONLINE AI":it.engine=="offline"?" · OFFLINE AI":it.engine=="claude"?" · CLAUDE":"";h=`<div class="msg jarvis"><div class="l">{{NAME}}${eg}</div><div class="t">${esc(d)}</div><div class="acts"><button class="cp">Copy</button><button class="sh">Share</button></div></div>`}
+  else if(r=="customers") h=d.map(custCard).join("");
+  else if(r=="events") h=d.map(evCard).join("");
+  else if(r=="files") h=d.map(f=>`<div class="card"><div class="h">${esc(f.name)}</div><div class="row">${f.link?`<button class="acc" onclick="location.href='${f.link}'">Open</button>`:'<span class="m">On your PC</span>'}</div></div>`).join("");
+  else if(r=="links") h=d.map(l=>`<div class="card"><div>${esc(l[0])}</div><div class="row"><button onclick="window.open('${esc(l[1])}')">Open</button></div></div>`).join("");
+  else h=`<div class="sys">${esc(d)}</div>`;
+  const w=document.createElement("div");w.innerHTML=h;
+  w.querySelectorAll(".cp").forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(d).then(()=>toast("Copied"));vib(15)});
+  w.querySelectorAll(".sh").forEach(b=>b.onclick=()=>navigator.share?navigator.share({text:d}):navigator.clipboard.writeText(d).then(()=>toast("Copied")));
+  bindCards(w);box.appendChild(w);box.scrollTop=box.scrollHeight}
+let curChat=null;try{curChat=localStorage.getItem("chat")}catch(e){}
+async function poll(){try{const j=await api("/api/feed?after="+after);for(const it of j.items){after=it.id;
+    if(it.role=="chats_changed"){if(view=="chatsv")loadChats();if(curChat)refreshTitle();continue}
+    if(it.role=="memory_changed"){if(view=="memv")loadMem();continue}
+    if(it.chat&&it.chat!==curChat)continue; addMsg(it)}
+  const busy=j.status=="busy"||j.status=="recording";$("#rx").classList.toggle("busy",busy);
+  $("#st").textContent=j.paused?"PAUSED":(busy?"THINKING ...":"ONLINE");$("#typing").textContent=busy?"{{NAME}} is working on it...":"";
+  if(view!="chatv"&&j.items.some(i=>i.role!="you"))load()}catch(e){if(e.message!="login")$("#st").textContent="PC NOT REACHABLE"}
+  clearTimeout(poll.t);poll.t=setTimeout(poll,document.hidden?6000:1500)}
+$("#f").onsubmit=e=>{e.preventDefault();const t=$("#in").value.trim();if(!t)return;$("#in").value="";vib(10);sendText(t)};
+async function sendText(t){try{const r=await api("/api/send",{text:t,chat:curChat});if(r.chat&&r.chat!==curChat){setChat(r.chat)}setTimeout(poll,300)}catch(x){toast(x.message)}}
+function setChat(id){curChat=id;try{id?localStorage.setItem("chat",id):localStorage.removeItem("chat")}catch(e){}}
+async function syncFeed(){const j=await api("/api/feed?after="+after);for(const it of j.items)after=it.id}
+async function refreshTitle(){if(!curChat){$("#ctitle").textContent="New chat";return}
+  try{const j=await api("/api/chats/"+curChat);$("#ctitle").textContent=(j.chat.folder?j.chat.folder+" / ":"")+j.chat.title}catch(e){}}
+async function openChat(id){await syncFeed().catch(()=>{});let j;try{j=await api("/api/chats/"+id)}catch(e){setChat(null);newChat();return}
+  setChat(id);$("#msgs").innerHTML="";for(const m of j.messages)addMsg(m);
+  $("#ctitle").textContent=(j.chat.folder?j.chat.folder+" / ":"")+j.chat.title;go("chatv")}
+function newChat(){setChat(null);$("#msgs").innerHTML='<div class="sys">New chat. Older chats are saved in Chats.</div>';$("#ctitle").textContent="New chat";go("chatv");$("#in").focus()}
+$("#newc").onclick=newChat;
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{if(b.dataset.q){sendText(b.dataset.q)}
+  else{$("#in").value=b.dataset.p;$("#in").focus()}});
+// ---------- customers
+function custCard(c){return `<div class="card" data-c="${c.id}"><div class="h"><span>${esc(c.name)}</span><span class="badge">${esc(fd(c.date))}</span></div>
+  <div class="m">${esc([c.event,c.venue,phone(c.phone)].filter(Boolean).join(" · "))}</div>
+  ${c.phone?`<div class="row"><button onclick="location.href='tel:+91${c.phone}'">Call</button><button onclick="window.open('${wa(c.phone)}')">WhatsApp</button></div>`:""}</div>`}
+function evCard(e){const n=e.days,cl=n==0?"today":(n<=7?"soon":"");const b=n==0?"TODAY":n==1?"TOMORROW":n>0?n+" DAYS":"DONE";
+  return `<div class="card" data-e="${e.id}" data-src="${e.source}"><div class="h"><span>${esc(e.title)}</span><span class="badge ${cl}">${b}</span></div>
+  <div class="m">${esc(fd(e.date))}${e.venue?" · "+esc(e.venue):""}</div>${e.phone?`<div class="row"><button onclick="window.open('${wa(e.phone)}')">WhatsApp</button></div>`:""}</div>`}
+function bindCards(root){root.querySelectorAll("[data-c]").forEach(el=>el.onclick=ev=>{if(ev.target.tagName=="BUTTON")return;
+  const c=custs.find(x=>x.id==el.dataset.c);if(c)custSheet(c);else{go("custv")}});
+  root.querySelectorAll("[data-e][data-src=event]").forEach(el=>el.onclick=ev=>{if(ev.target.tagName=="BUTTON")return;const e=evs.find(x=>x.id==el.dataset.e);if(e)evSheet(e)});
+  root.querySelectorAll("[data-e][data-src=customer]").forEach(el=>el.onclick=ev=>{if(ev.target.tagName=="BUTTON")return;const c=custs.find(x=>x.id==el.dataset.e);if(c)custSheet(c)})}
+async function load(){try{custs=await api("/api/customers?q="+encodeURIComponent($("#cs").value));evs=await api("/api/events")}catch(e){return}
+  $("#clist").innerHTML=custs.length?custs.map(custCard).join(""):`<div class="empty">${$("#cs").value?"No match.":"No customers yet.<br>Tap + to add one, or type in Chat:<br>save customer Ravi 98765 43210 Haldi on 12 December"}</div>`;
+  $("#elist").innerHTML=evs.length?evs.map(evCard).join(""):`<div class="empty">No upcoming events.<br>Tap + to add one.</div>`;
+  bindCards($("#clist"));bindCards($("#elist"))}
+$("#cs").oninput=()=>{clearTimeout(load.t);load.t=setTimeout(load,250)};
+// ---------- sheets
+function openSheet(html){$("#sheet").innerHTML='<div class="grab"></div>'+html;$("#sbg").style.display="block";requestAnimationFrame(()=>$("#sheet").classList.add("on"))}
+function closeSheet(){$("#sheet").classList.remove("on");setTimeout(()=>$("#sbg").style.display="none",200)}
+$("#sbg").onclick=closeSheet;
+(()=>{let y0=null;const s=$("#sheet");s.addEventListener("touchstart",e=>{y0=s.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+  s.addEventListener("touchend",e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>90)closeSheet();y0=null},{passive:true})})();
+const field=(id,l,v,t="text",im="")=>`<label for="${id}">${l}</label><input id="${id}" type="${t}" ${im?`inputmode="${im}"`:""} value="${esc(v||"")}">`;
+function custSheet(c){openSheet(`<div class="sh"><b>${esc(c.name)}</b><button class="ghost" onclick="closeSheet()" aria-label="Close">✕</button></div>
+  <div class="m">${esc([c.event,fd(c.date),c.venue].filter(Boolean).join(" · "))}</div><div class="m">${esc(phone(c.phone))}</div>
+  ${c.notes?`<div class="card m" style="white-space:pre-wrap">${esc(c.notes)}</div>`:""}
+  <div class="btns">${c.phone?`<button onclick="location.href='tel:+91${c.phone}'">Call</button><button onclick="window.open('${wa(c.phone)}')">WhatsApp</button>`:""}</div>
+  <div class="btns"><button onclick='custForm(${JSON.stringify(c).replace(/'/g,"&#39;")})'>Edit</button><button class="ghost" id="del1">Delete</button></div><div id="conf"></div>`);
+  $("#del1").onclick=()=>{vib([30,30,30]);$("#conf").innerHTML=`<div class="card"><b>Delete ${esc(c.name)}?</b><div class="m">Their phone number, event and notes will be removed. You can undo for 5 seconds; it is kept 30 days on the PC.</div>
+   <div class="btns"><button onclick="closeSheet()">Cancel</button><span style="width:40px"></span><button class="danger" id="del2">Yes, delete</button></div></div>`;
+   $("#del2").onclick=async()=>{await api(`/api/customers/${c.id}/delete`,{});closeSheet();load();vib(40);
+     toast(`Deleted ${c.name}`,async()=>{await api(`/api/customers/${c.id}/undo`,{});load();toast("Restored")})}}}
+function custForm(c){c=c||{};const dd=c.date?new Date(c.date+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+  openSheet(`<div class="sh"><b>${c.id?"Edit customer":"New customer"}</b><button class="ghost" onclick="closeSheet()" aria-label="Close">✕</button></div>
+  ${field("fn","Name *",c.name)}${field("fp","Phone",c.phone,"tel","tel")}${field("fe","Event (Haldi, Wedding...)",c.event)}
+  ${field("fd","Date (e.g. 12 Dec 2026)",dd)}${field("fv","Venue",c.venue)}<label for="fo">Notes</label><textarea id="fo" rows="3">${esc(c.notes||"")}</textarea>
+  <div class="err" id="ferr"></div><div class="btns"><button onclick="closeSheet()">Cancel</button><button class="acc" id="fsave">Save</button></div>`);
+  setTimeout(()=>$("#fn").focus(),250);
+  const draftKey="draft-cust-"+(c.id||"new");try{const dr=JSON.parse(localStorage.getItem(draftKey)||"null");if(dr&&!c.id)for(const k in dr)$("#"+k).value=dr[k]}catch(e){}
+  $("#sheet").oninput=()=>{try{localStorage.setItem(draftKey,JSON.stringify({fn:$("#fn").value,fp:$("#fp").value,fe:$("#fe").value,fd:$("#fd").value,fv:$("#fv").value,fo:$("#fo").value}))}catch(e){}};
+  $("#fsave").onclick=async()=>{const n=$("#fn").value.trim(),p=$("#fp").value.replace(/\D/g,"");
+    if(!n){$("#ferr").textContent="Please enter a name.";$("#fn").focus();vib(200);return}
+    if(p&&p.slice(-10).length!=10){$("#ferr").textContent="Phone should have 10 digits.";$("#fp").focus();vib(200);return}
+    try{await api("/api/customers",{id:c.id,name:n,phone:p,event:$("#fe").value,date:$("#fd").value,venue:$("#fv").value,notes:$("#fo").value});
+      try{localStorage.removeItem(draftKey)}catch(e){}closeSheet();load();toast("Saved");vib([20,40,20])}catch(x){$("#ferr").textContent=x.message;vib(200)}}}
+function evSheet(e){openSheet(`<div class="sh"><b>${esc(e.title)}</b><button class="ghost" onclick="closeSheet()" aria-label="Close">✕</button></div>
+  <div class="m">${esc(fd(e.date))}${e.venue?" · "+esc(e.venue):""}</div><div class="btns"><button class="ghost" id="d1">Delete</button></div><div id="conf"></div>`);
+  $("#d1").onclick=()=>{vib([30,30,30]);$("#conf").innerHTML=`<div class="card"><b>Delete ${esc(e.title)}?</b><div class="m">It will be removed from your events.</div>
+   <div class="btns"><button onclick="closeSheet()">Cancel</button><span style="width:40px"></span><button class="danger" id="d2">Yes, delete</button></div></div>`;
+   $("#d2").onclick=async()=>{await api(`/api/events/${e.id}/delete`,{});closeSheet();load();toast(`Deleted ${e.title}`,async()=>{await api(`/api/events/${e.id}/undo`,{});load();toast("Restored")})}}}
+function evForm(){openSheet(`<div class="sh"><b>New event</b><button class="ghost" onclick="closeSheet()" aria-label="Close">✕</button></div>
+  ${field("et","Title *")}${field("ed","Date * (e.g. 23 Feb 2027)")}${field("ev","Venue")}<div class="err" id="eerr"></div>
+  <div class="btns"><button onclick="closeSheet()">Cancel</button><button class="acc" id="esave">Save</button></div>`);setTimeout(()=>$("#et").focus(),250);
+  $("#esave").onclick=async()=>{if(!$("#et").value.trim()){$("#eerr").textContent="Please enter a title.";$("#et").focus();return}
+    try{await api("/api/events",{title:$("#et").value,date:$("#ed").value,venue:$("#ev").value});closeSheet();load();toast("Saved")}
+    catch(x){$("#eerr").textContent=x.message;$("#ed").focus()}}}
+// ---------- saved chats & folders
+let showArch=false;
+function chatRow(m){return `<div class="crow ${m.id==curChat?"cur":""}" data-ch="${m.id}"><div class="cx"><div class="ct">${m.pinned?"[Pinned] ":""}${esc(m.title)}</div>
+  <div class="cp">${esc(m.snippet||m.preview||"")}</div></div><span class="cd">${esc(fd((m.updated||"").slice(0,10)))}</span><button data-more="${m.id}">More</button></div>`}
+let chatData={folders:[],chats:[],archived:[]};
+async function loadChats(){try{chatData=await api("/api/chats?q="+encodeURIComponent($("#chs").value))}catch(e){return}
+  const {folders,chats,archived}=chatData, q=$("#chs").value.trim(); let h="";
+  if(q){h+=`<div class="sec">RESULTS (${chats.length})</div>`+chats.map(chatRow).join("")||""}
+  else{const fids=new Set(folders.map(f=>f.id));const pin=chats.filter(c=>c.pinned);
+    if(pin.length)h+='<div class="sec">PINNED</div>'+pin.map(chatRow).join("");
+    for(const f of folders){const its=chats.filter(c=>c.folder_id==f.id&&!c.pinned);
+      h+=`<div class="sec f"><span>${esc(f.name.toUpperCase())} (${its.length})</span><button data-fmore="${f.id}">More</button></div>`+(its.map(chatRow).join("")||'<div class="m" style="color:var(--muted);font-size:13px">Empty. Use More > Move to folder on a chat.</div>')}
+    const loose=chats.filter(c=>!c.pinned&&!fids.has(c.folder_id));
+    h+=`<div class="sec">${folders.length?"NO FOLDER":"CHATS"}</div>`+(loose.map(chatRow).join("")||(chats.length?"":'<div class="empty">No saved chats yet.<br>Everything you ask is saved here automatically.</div>'));
+    if(archived.length)h+=`<div class="sec"><span>ARCHIVED (${archived.length})</span><button id="tarch">${showArch?"Hide":"Show"}</button></div>`+(showArch?archived.map(chatRow).join(""):"")}
+  $("#chlist").innerHTML=h;
+  $("#chlist").querySelectorAll("[data-ch]").forEach(el=>el.onclick=e=>{if(e.target.tagName=="BUTTON")return;openChat(el.dataset.ch)});
+  $("#chlist").querySelectorAll("[data-more]").forEach(b=>b.onclick=()=>chatSheet([...chats,...archived].find(c=>c.id==b.dataset.more)));
+  $("#chlist").querySelectorAll("[data-fmore]").forEach(b=>b.onclick=()=>folderSheet(folders.find(f=>f.id==b.dataset.fmore)));
+  const ta=$("#tarch");if(ta)ta.onclick=()=>{showArch=!showArch;loadChats()}}
+$("#chs").oninput=()=>{clearTimeout(loadChats.t);loadChats.t=setTimeout(loadChats,250)};
+async function chUpd(id,body,msg){await api(`/api/chats/${id}/update`,body);closeSheet();loadChats();refreshTitle();toast(msg||"Saved");vib(15)}
+function chatSheet(c){if(!c)return;const fs=chatData.folders;
+  openSheet(`<div class="sh"><b>${esc(c.title)}</b><button class="ghost" onclick="closeSheet()" aria-label="Close">✕</button></div>
+  <div class="btns"><button class="acc" id="cho">Open</button><button id="chr">Rename</button></div>
+  <label>Move to folder</label><div class="btns" style="flex-wrap:wrap"><button data-mv="">No folder</button>${fs.map(f=>`<button data-mv="${f.id}">${esc(f.name)}</button>`).join("")}</div>
+  <div class="btns"><button id="chp">${c.pinned?"Unpin":"Pin to top"}</button><button id="cha">${c.archived?"Unarchive":"Archive"}</button></div>
+  <div class="btns"><button class="ghost" id="chd1">Delete</button></div><div id="conf"></div>`);
+  $("#cho").onclick=()=>{closeSheet();openChat(c.id)};
+  $("#chr").onclick=()=>{openSheet(`<div class="sh"><b>Rename chat</b><button class="ghost" onclick="closeSheet()">✕</button></div>${field("rn","Title",c.title)}
+    <div class="btns"><button onclick="closeSheet()">Cancel</button><button class="acc" id="rns">Save</button></div>`);setTimeout(()=>$("#rn").focus(),250);
+    $("#rns").onclick=()=>{const t=$("#rn").value.trim();if(!t){$("#rn").focus();return}chUpd(c.id,{title:t})}};
+  $("#sheet").querySelectorAll("[data-mv]").forEach(b=>b.onclick=()=>chUpd(c.id,{folder_id:b.dataset.mv||null},"Moved"));
+  $("#chp").onclick=()=>chUpd(c.id,{pinned:!c.pinned},c.pinned?"Unpinned":"Pinned");
+  $("#cha").onclick=()=>chUpd(c.id,{archived:!c.archived},c.archived?"Unarchived":"Archived");
+  $("#chd1").onclick=()=>{vib([30,30,30]);$("#conf").innerHTML=`<div class="card"><b>Delete "${esc(c.title)}"?</b><div class="m">All messages in this chat will be removed. You can undo for 5 seconds; it is kept 30 days on the PC.</div>
+    <div class="btns"><button onclick="closeSheet()">Cancel</button><span style="width:40px"></span><button class="danger" id="chd2">Yes, delete</button></div></div>`;
+    $("#chd2").onclick=async()=>{await api(`/api/chats/${c.id}/delete`,{});closeSheet();if(c.id==curChat)newChat();loadChats();vib(40);
+      toast("Deleted chat",async()=>{await api(`/api/chats/${c.id}/undo`,{});loadChats();toast("Restored")})}}}
+function folderSheet(f){if(!f)return;openSheet(`<div class="sh"><b>${esc(f.name)}</b><button class="ghost" onclick="closeSheet()">✕</button></div>
+  ${field("fnm","Folder name",f.name)}<div class="btns"><button class="acc" id="fsv">Save name</button></div>
+  <div class="btns"><button class="ghost" id="fd1">Delete folder</button></div><div id="conf"></div>`);
+  $("#fsv").onclick=async()=>{const n=$("#fnm").value.trim();if(!n){$("#fnm").focus();return}await api(`/api/folders/${f.id}/rename`,{name:n});closeSheet();loadChats();toast("Saved")};
+  $("#fd1").onclick=()=>{vib([30,30,30]);$("#conf").innerHTML=`<div class="card"><b>Delete folder ${esc(f.name)}?</b><div class="m">Its chats are kept and move to "No folder".</div>
+    <div class="btns"><button onclick="closeSheet()">Cancel</button><span style="width:40px"></span><button class="danger" id="fd2">Yes, delete</button></div></div>`;
+    $("#fd2").onclick=async()=>{await api(`/api/folders/${f.id}/delete`,{});closeSheet();loadChats();toast("Deleted folder",async()=>{await api(`/api/folders/${f.id}/undo`,{});loadChats();toast("Restored")})}}}
+$("#newf").onclick=()=>{openSheet(`<div class="sh"><b>New folder</b><button class="ghost" onclick="closeSheet()">✕</button></div>${field("nf","Folder name")}
+  <div class="btns"><button onclick="closeSheet()">Cancel</button><button class="acc" id="nfs">Create</button></div>`);setTimeout(()=>$("#nf").focus(),250);
+  $("#nfs").onclick=async()=>{const n=$("#nf").value.trim();if(!n){$("#nf").focus();return}await api("/api/folders",{name:n});closeSheet();loadChats();toast("Folder created")}};
+// ---------- memory
+let mfacts=[];
+async function loadMem(){let j;try{j=await api("/api/memory")}catch(e){return}mfacts=j.facts;$("#mlearn").checked=!!j.learn;$("#muse").checked=!!j.use_chats;
+  const q=$("#ms").value.trim().toLowerCase();const fs=mfacts.filter(f=>!q||f.text.toLowerCase().includes(q));
+  $("#mlist").innerHTML=fs.length?fs.map(f=>`<div class="card" data-m="${f.id}"><div>${esc(f.text)}</div><div class="m">${f.source=="you"?"You told me":"Learned from a chat"} · ${esc(fd((f.updated||f.created||"").slice(0,10)))}</div></div>`).join("")
+    :`<div class="empty">${q?"No match.":"Nothing remembered yet.<br>Tap + or type in Chat:<br>remember that marigold is ₹450 a kg"}</div>`;
+  $("#mlist").querySelectorAll("[data-m]").forEach(el=>el.onclick=()=>memSheet(mfacts.find(f=>f.id==el.dataset.m)))}
+$("#ms").oninput=()=>{clearTimeout(loadMem.t);loadMem.t=setTimeout(loadMem,200)};
+["mlearn","muse"].forEach(id=>$("#"+id).onchange=async()=>{await api("/api/memory/settings",{memory_learn:$("#mlearn").checked,memory_use_chats:$("#muse").checked});toast("Saved");vib(15)});
+function memSheet(f){f=f||{};openSheet(`<div class="sh"><b>${f.id?"Memory":"Add to memory"}</b><button class="ghost" onclick="closeSheet()" aria-label="Close">✕</button></div>
+  <label for="mt">Fact</label><textarea id="mt" rows="3" placeholder="e.g. Marigold garland is ₹450 a kg from Gajuwaka market">${esc(f.text||"")}</textarea><div class="err" id="merr"></div>
+  <div class="btns"><button onclick="closeSheet()">Cancel</button><button class="acc" id="msv">Save</button></div>
+  ${f.id?'<div class="btns"><button class="ghost" id="md1">Delete</button></div><div id="conf"></div>':""}`);setTimeout(()=>$("#mt").focus(),250);
+  $("#msv").onclick=async()=>{const t=$("#mt").value.trim();if(t.length<3){$("#merr").textContent="Please type the fact.";$("#mt").focus();return}
+    await api("/api/memory",{id:f.id,text:t});closeSheet();loadMem();toast("Saved");vib([20,40,20])};
+  if(f.id)$("#md1").onclick=()=>{vib([30,30,30]);$("#conf").innerHTML=`<div class="card"><b>Delete this memory?</b><div class="m">Lalitha will stop using it. Undo for 5 seconds; kept 30 days on the PC.</div>
+    <div class="btns"><button onclick="closeSheet()">Cancel</button><span style="width:40px"></span><button class="danger" id="md2">Yes, delete</button></div></div>`;
+    $("#md2").onclick=async()=>{await api(`/api/memory/${f.id}/delete`,{});closeSheet();loadMem();toast("Forgotten",async()=>{await api(`/api/memory/${f.id}/undo`,{});loadMem();toast("Restored")})}}}
+// ---------- nav
+function go(v){view=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==v));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));
+  $("#fab").style.display=(v=="chatv"||v=="chatsv"||v=="pcv")?"none":"block";if(v!="pcv")stopCam();
+  if(v=="chatsv")loadChats();else if(v=="memv")loadMem();else if(v=="pcv")loadPC();else if(v!="chatv")load();vib(8)}
+// ---------- PC remote control
+const fsz=n=>n>1e9?(n/1e9).toFixed(1)+" GB":n>1e6?(n/1e6).toFixed(1)+" MB":Math.max(1,Math.round(n/1e3))+" KB";
+let camT=null;function stopCam(){clearTimeout(camT);camT=null;if($("#viewer").dataset.k=="cam")$("#viewer").innerHTML=""}
+async function loadPC(){loadInbox();if(!$("#blist").innerHTML)browse("");try{const s=await api("/api/pc/status");const box=$("#pcstat").children;
+  box[0].querySelector("b").textContent=s.battery!=null?s.battery+"%":"AC";box[0].querySelector("span").textContent=s.plugged?"Charging":"Battery";
+  box[1].querySelector("b").textContent=Math.round(s.cpu||0)+"%";box[2].querySelector("b").textContent=Math.round(s.ram||0)+"%";
+  awake=s.keep_awake||"plugged";$("#awb").textContent=awake=="on"?"Keep awake: ON":"Keep awake";$("#awb").classList.toggle("acc",awake=="on");
+  $("#pcapp").textContent=(s.idle_min>2?"Idle "+(s.idle_min>=60?(s.idle_min/60).toFixed(1)+" h":s.idle_min+" min")+"  ·  ":"In use  ·  ")+(s.app?"On screen: "+s.app:"")+(s.disk_free_gb!=null?"  ·  "+s.disk_free_gb+" GB free":"")+(s.online?"  ·  Online":"  ·  No internet")+(s.shutdown_pending?"  ·  SHUTTING DOWN":"");
+  }catch(e){}
+  try{const v=await api("/api/pc/venues");$("#venues").innerHTML=v.length?v.map(x=>`<div class="frow"><div class="fx"><div class="fn">${esc(x.venue)}</div><div class="fm">${esc(x.title)} · ${esc(fd(x.date))}</div></div><button data-ven="${esc(x.venue)}">I'm here</button></div>`).join(""):'<div class="m" style="color:var(--muted);font-size:13px">No events with a venue in the next 2 weeks.</div>';
+    $("#venues").querySelectorAll("[data-ven]").forEach(b=>b.onclick=async()=>{const r=await fetch("/api/arrived",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({place:b.dataset.ven})});const t=await r.text();openSheet(`<div class="sh"><b>${esc(b.dataset.ven)}</b><button class="ghost" onclick="closeSheet()">✕</button></div><div style="white-space:pre-wrap">${esc(t.replace(/ \| /g,"\n"))}</div>`)})}catch(e){}
+  try{const sec=await api("/api/pc/security");$("#ptopic").textContent=sec.push_topic||"";
+    $("#intb").textContent="Intruder alert: "+(sec.intruder?"ON":"OFF");$("#intb").classList.toggle("acc",sec.intruder);
+    $("#nightb").textContent="Night watch: "+(sec.night?"ON":"OFF");$("#nightb").classList.toggle("acc",sec.night);
+    $("#intb").onclick=()=>pcAct(sec.intruder?"intruder_off":"intruder_on").then(loadPC);$("#nightb").onclick=()=>pcAct(sec.night?"night_off":"night_on").then(loadPC);
+    $("#secph").innerHTML=sec.events.slice(0,9).map(e=>`<a href="${e.link}"><img src="${e.link}" alt="${esc(e.kind)} ${esc(e.t)}" loading="lazy"></a>`).join("")}catch(e){}}
+async function pcAct(a,text){try{const r=await api("/api/pc/action",{a,text});toast(r.msg);vib(15);return r}catch(e){toast(e.message)}}
+document.querySelectorAll("#pcv [data-a]").forEach(b=>b.onclick=()=>pcAct(b.dataset.a).then(()=>setTimeout(loadPC,800)));
+$("#pcref").onclick=loadPC;
+$("#updb").onclick=()=>{openSheet(`<div class="sh"><b>Update Lalitha</b><button class="ghost" onclick="closeSheet()">✕</button></div><div class="m">Gets the latest version from your GitHub repo and restarts.</div><div class="btns"><button onclick="closeSheet()">Cancel</button><button class="acc" id="updgo">Update now</button></div>`);
+  $("#updgo").onclick=async()=>{await api("/api/pc/action",{a:"update"});closeSheet();toast("Updating... Lalitha will restart")}};
+$("#shotb").onclick=()=>{stopCam();$("#viewer").dataset.k="shot";$("#viewer").innerHTML=`<img class="viewer" src="/api/pc/shot?t=${Date.now()}" alt="PC screen"><div class="btns" style="display:flex;gap:8px;margin-top:6px"><button style="flex:1" onclick="$('#shotb').onclick()">Refresh</button><button style="flex:1" onclick="$('#viewer').innerHTML=''">Close</button></div>`};
+$("#camb").onclick=()=>{if(camT){stopCam();return}$("#viewer").dataset.k="cam";$("#viewer").innerHTML='<img class="viewer" id="camimg" alt="Camera"><div class="m" style="font-size:12px;color:var(--muted)">Live camera - tap Camera again to stop</div>';
+  const tick=()=>{const im=$("#camimg");if(!im){camT=null;return}const n=new Image();n.onload=()=>{im.src=n.src;camT=setTimeout(tick,document.hidden?4000:900)};n.onerror=()=>{toast("Camera not available");stopCam()};n.src="/api/pc/cam?t="+Date.now()};camT=1;tick()};
+$("#speakb").onclick=()=>{openSheet(`<div class="sh"><b>Speak on PC</b><button class="ghost" onclick="closeSheet()">✕</button></div><label for="spk">What should {{NAME}} say?</label><textarea id="spk" rows="2"></textarea><div class="btns"><button onclick="closeSheet()">Cancel</button><button class="acc" id="spks">Say it</button></div>`);setTimeout(()=>$("#spk").focus(),250);
+  $("#spks").onclick=async()=>{const t=$("#spk").value.trim();if(!t)return;await pcAct("speak",t);closeSheet()}};
+$("#ff").onsubmit=async e=>{e.preventDefault();const q=$("#fq").value.trim();if(!q)return;$("#flist").innerHTML='<div class="m" style="color:var(--muted)">Searching...</div>';
+  try{const r=await api("/api/pc/files?q="+encodeURIComponent(q));$("#flist").innerHTML=r.length?r.map(f=>`<div class="frow"><div class="fx"><div class="fn">${esc(f.name)}</div><div class="fm">${esc(fsz(f.size))} · ${esc(fd(f.mtime))} · ${esc(f.folder)}</div></div><button onclick="location.href='${f.link}'">Open</button><button class="acc" onclick="location.href='${f.link}&dl=1'">Download</button></div>`).join(""):'<div class="empty">No files found</div>'}catch(x){toast(x.message)}};
+async function upload(input,url,label){const f=input.files[0];if(!f)return;$("#uplmsg").textContent=label+"... this can take a minute.";
+  try{const r=await fetch(url,{method:"POST",headers:{"X-Filename":f.name},body:f});const j=await r.json();$("#uplmsg").textContent="";
+    if(!r.ok)throw new Error(j.error||"Failed");openSheet(`<div class="sh"><b>Done</b><button class="ghost" onclick="closeSheet()">✕</button></div><div style="white-space:pre-wrap">${esc(j.text)}</div>`);vib([20,40,20])}
+  catch(e){$("#uplmsg").textContent="";toast(e.message)}input.value=""}
+// ---------- webcam, clipboard, keep awake
+async function campic(n){$("#viewer").dataset.k="pic";$("#viewer").innerHTML='<div class="m" style="color:var(--muted)">Taking photo'+(n>1?"s":"")+'...</div>';
+  try{const r=await api("/api/pc/campic?burst="+n);$("#viewer").innerHTML='<div class="thumbs">'+r.photos.map(p=>`<a href="${p.link}"><img src="${p.link}" alt="${esc(p.name)}"></a>`).join("")+'</div>'+
+    r.photos.map(p=>`<div class="frow"><div class="fx"><div class="fn">${esc(p.name)}</div></div><button class="acc" onclick="location.href='${p.link}&dl=1'">Download</button></div>`).join("");vib(15)}
+  catch(e){$("#viewer").innerHTML="";toast(e.message)}}
+// ---------- silent live watch (video + sound)
+let liveOn=false;
+function startLive(){liveOn=true;$("#live").classList.add("on");$("#liveimg").src="/api/pc/live.mjpeg?t="+Date.now();
+  const a=$("#liveaud");a.src="/api/pc/live.wav?t="+Date.now();a.muted=false;a.play().catch(()=>{});$("#livemic").textContent="Sound: ON";$("#livemic").classList.add("acc")}
+function stopLive(){liveOn=false;$("#live").classList.remove("on");$("#liveimg").src="";const a=$("#liveaud");a.pause();a.src=""}
+$("#liveb").onclick=()=>{stopCam();startLive()};
+$("#livex").onclick=stopLive;
+$("#livemic").onclick=()=>{const a=$("#liveaud");if(a.src&&!a.paused){a.pause();$("#livemic").textContent="Sound: OFF";$("#livemic").classList.remove("acc")}else{a.src="/api/pc/live.wav?t="+Date.now();a.play().catch(()=>{});$("#livemic").textContent="Sound: ON";$("#livemic").classList.add("acc")}};
+$("#livesnap").onclick=async()=>{try{await api("/api/pc/campic?burst=1");toast("Saved on PC and in your webcam photos")}catch(e){toast(e.message)}};
+$("#wcb").onclick=()=>{stopCam();campic(1)};$("#wc3").onclick=()=>{stopCam();campic(3)};
+$("#clipg").onclick=async()=>{try{const r=await api("/api/pc/clip");openSheet(`<div class="sh"><b>PC clipboard</b><button class="ghost" onclick="closeSheet()">✕</button></div><div style="white-space:pre-wrap;user-select:text;-webkit-user-select:text">${esc(r.text||"(empty)")}</div><div class="btns"><button class="acc" id="cpy">Copy</button></div>`);
+  $("#cpy").onclick=()=>navigator.clipboard.writeText(r.text||"").then(()=>toast("Copied"))}catch(e){toast(e.message)}};
+$("#clips").onclick=()=>{openSheet(`<div class="sh"><b>Send to PC clipboard</b><button class="ghost" onclick="closeSheet()">✕</button></div><textarea id="clt" rows="4" placeholder="Paste or type text"></textarea><div class="btns"><button onclick="closeSheet()">Cancel</button><button class="acc" id="cls">Send</button></div>`);setTimeout(()=>$("#clt").focus(),250);
+  $("#cls").onclick=async()=>{await api("/api/pc/clip",{text:$("#clt").value});closeSheet();toast("On the PC clipboard - Ctrl+V there")}};
+let awake="plugged";$("#awb").onclick=async()=>{const nx=awake=="on"?"plugged":"on";await api("/api/pc/awake",{mode:nx});awake=nx;$("#awb").textContent=nx=="on"?"Keep awake: ON":"Keep awake";$("#awb").classList.toggle("acc",nx=="on");toast(nx=="on"?"PC will stay awake":"PC stays awake while plugged in")};
+// ---------- browse PC files
+async function browse(path){try{const r=await api("/api/pc/browse?path="+encodeURIComponent(path||""));
+  $("#crumb").innerHTML=r.path?esc(r.path)+(r.parent!==null?` &nbsp;<button style="min-height:32px;font-size:12px" id="bup">Up</button> <button style="min-height:32px;font-size:12px" id="bzip">Zip and download</button>`:""):"Choose a folder or drive";
+  if($("#bup"))$("#bup").onclick=()=>browse(r.parent);
+  if($("#bzip"))$("#bzip").onclick=async()=>{toast("Zipping... large folders take a while");try{const z=await api("/api/pc/zip?path="+encodeURIComponent(r.path));toast(`${z.name} ready (${fsz(z.size)})`);location.href=z.link+"&dl=1"}catch(e){toast(e.message)}};
+  $("#blist").innerHTML=r.items.length?r.items.map((it,i)=>it.dir?`<div class="frow" data-bi="${i}"><div class="fx"><div class="fn">${esc(it.name)}</div><div class="fm">Folder</div></div><button data-bi="${i}">Open</button></div>`:
+    `<div class="frow"><div class="fx"><div class="fn">${esc(it.name)}</div><div class="fm">${esc(fsz(it.size||0))} · ${esc(fd(new Date(it.mtime*1000).toISOString().slice(0,10)))}</div></div><button onclick="location.href='${it.link}'">Open</button><button class="acc" onclick="location.href='${it.link}&dl=1'">Get</button><button data-pr="${i}">Print</button></div>`).join(""):'<div class="empty">Empty folder</div>';
+  $("#blist").querySelectorAll("[data-bi]").forEach(el=>el.onclick=ev=>{ev.stopPropagation();browse(r.items[+el.dataset.bi].path)});
+  $("#blist").querySelectorAll("[data-pr]").forEach(el=>el.onclick=async()=>{const it=r.items[+el.dataset.pr];try{const x=await api("/api/pc/print",{path:it.path});toast(x.msg)}catch(e){toast(e.message)}});
+  }catch(e){toast(e.message)}}
+$("#brhome").onclick=()=>browse("");
+// ---------- remote control (tap the screen picture to click)
+let rcT=null,rcMode="click";
+function rcRefresh(){clearTimeout(rcT);if(!$("#rc").classList.contains("on"))return;const n=new Image();n.onload=()=>{$("#rcimg").src=n.src;rcT=setTimeout(rcRefresh,document.hidden?4000:1200)};n.onerror=()=>{rcT=setTimeout(rcRefresh,3000)};n.src="/api/pc/shot?t="+Date.now()}
+async function rcSend(b){try{await api("/api/pc/input",b);vib(10);setTimeout(rcRefresh,500)}catch(e){toast(e.message)}}
+$("#rcb").onclick=()=>{stopCam();$("#rc").classList.add("on");rcRefresh()};
+$("#rcx").onclick=()=>{$("#rc").classList.remove("on");clearTimeout(rcT)};
+$("#rcimg").onclick=e=>{const im=e.target,r=im.getBoundingClientRect(),nw=im.naturalWidth,nh=im.naturalHeight;if(!nw)return;
+  const sc=Math.min(r.width/nw,r.height/nh),w=nw*sc,h=nh*sc,ox=r.left+(r.width-w)/2,oy=r.top+(r.height-h)/2;
+  const x=(e.clientX-ox)/w,y=(e.clientY-oy)/h;if(x<0||x>1||y<0||y>1)return;rcSend({type:rcMode,x,y});if(rcMode!="click"){rcMode="click";$("#rcmode").textContent="Tap: Click"}};
+$("#rcmode").onclick=()=>{rcMode=rcMode=="click"?"double":rcMode=="double"?"right":"click";$("#rcmode").textContent="Tap: "+{click:"Click",double:"Double",right:"Right"}[rcMode]};
+$("#rcsend").onclick=()=>{const t=$("#rct").value;if(!t)return;rcSend({type:"type",text:t});$("#rct").value=""};
+document.querySelectorAll("#rc [data-k]").forEach(b=>b.onclick=()=>rcSend({type:"key",key:b.dataset.k}));
+$("#rcup").onclick=()=>rcSend({type:"scroll",dir:"up"});$("#rcdn").onclick=()=>rcSend({type:"scroll",dir:"down"});
+$("#rcwin").onclick=()=>rcSend({type:"key",key:"win"});
+async function loadInbox(){try{const r=await api("/api/inbox");$("#inbox").innerHTML=r.length?r.map(f=>`<div class="frow"><div class="fx"><div class="fn">${esc(f.name)}</div><div class="fm">${esc(fsz(f.size))} · ${esc(fd(new Date(f.t*1000).toISOString().slice(0,10)))}</div></div><button class="acc" onclick="location.href='${f.link}'">Download</button></div>`).join(""):'<div class="m" style="color:var(--muted);font-size:13px">Nothing yet. On the PC say: send the copied files to my phone.</div>'}catch(e){}}
+$("#inref").onclick=loadInbox;
+$("#sendf").onchange=async e=>{const fs=[...e.target.files];if(!fs.length)return;let ok=0;
+  for(let i=0;i<fs.length;i++){const f=fs[i];$("#sendmsg").textContent=`Sending ${i+1} of ${fs.length}: ${f.name}...`;
+    try{const r=await fetch("/api/upload/file",{method:"POST",headers:{"X-Filename":encodeURIComponent(f.name),"X-Device":"your iPhone",
+      "X-Last":i==fs.length-1?"1":"0","X-Batch":String(fs.length)},body:f});if(!r.ok)throw new Error((await r.json()).error||"Failed");ok++}
+    catch(x){toast(f.name+": "+x.message)}}
+  $("#sendmsg").textContent="";e.target.value="";if(ok){toast(`Sent ${ok} file${ok>1?"s":""} to PC`);vib([20,40,20])}};
+$("#billf").onchange=e=>upload(e.target,"/api/upload/bill","Reading the bill");
+$("#voicef").onchange=e=>upload(e.target,"/api/upload/voice","Listening to the voice note");
+$("#winb").onclick=async()=>{try{const w=await api("/api/pc/windows");$("#wins").innerHTML=w.map(x=>`<div class="frow"><div class="fx"><div class="fn">${esc(x)}</div></div></div>`).join("")||'<div class="empty">Nothing open</div>'}catch(e){}};
+function twoStep(btn,label,msg,go){btn.onclick=()=>{$("#pcconf").innerHTML=`<div class="card"><div>${esc(msg)}</div><div class="btns" style="display:flex;gap:10px;margin-top:10px"><button style="flex:1" id="pcno">Cancel</button><span style="width:30px"></span><button class="danger" style="flex:1" id="pcyes">${esc(label)}</button></div></div>`;
+  $("#pcno").onclick=()=>$("#pcconf").innerHTML="";$("#pcyes").onclick=async()=>{$("#pcconf").innerHTML="";await go()}}}
+twoStep($("#sdb"),"Yes, shut down","Shut down the PC in 1 minute? Unsaved work will be lost.",()=>pcAct("shutdown").then(loadPC));
+twoStep($("#emb"),"Yes, send alert","Start the emergency protocol? It alarms on the PC and messages your emergency contacts after 10 seconds.",()=>pcAct("emergency"));
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+$("#fab").onclick=()=>view=="custv"?custForm():view=="memv"?memSheet():evForm();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)poll()});
+let lastTouch=0;document.addEventListener("touchend",e=>{const n=Date.now();if(n-lastTouch<300&&e.target.tagName!="INPUT")e.preventDefault();lastTouch=n},{passive:false});
+document.addEventListener("gesturestart",e=>e.preventDefault());
+async function init(){custs=await api("/api/customers");if(curChat)await openChat(curChat);else{await syncFeed();newChat()}poll()}
+init().catch(()=>{});
+</script>
+</body>
+</html>

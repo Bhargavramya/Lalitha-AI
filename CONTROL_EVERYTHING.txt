@@ -1,0 +1,51 @@
+LALITHA 3.2 - CONTROL EVERYTHING (PC and Mac)
+=============================================
+Say "Hey Jarvis" ... beep ... then any of these. Or type them. Risky steps always ask first - answer "yes" or "no".
+"stop" cancels anything she is doing.
+
+AI SCREEN AGENT - any task in any app (needs internet + the free Gemini key)
+  "take control and open Canva and make a new Instagram post"
+  "take control and reply to the last message in WhatsApp saying I'll call in 10 minutes"
+  "in Excel, add a total row at the bottom"     "in Chrome, fill this form with my business details"
+  She looks at the screen, clicks and types step by step (captions show each step). Hands off the mouse.
+  Before sending, posting, paying, deleting or submitting she asks "Shall I go ahead?". She never types card numbers.
+
+WHATSAPP BY VOICE
+  "WhatsApp Ravi I'll reach at 5"   "send WhatsApp to Sita saying the haldi decor is ready"
+  Numbers come from your customers, team and contacts: "save contact Amma 98765 43210".
+  She reads the message back and sends after you say "yes". Unknown name: she finds the chat in WhatsApp herself.
+
+SYSTEM SETTINGS
+  "turn off Wi-Fi"  "turn on Bluetooth"  "dark mode on" / "light mode"  "set brightness to 40"  "brightness up"
+  "open bluetooth settings" (also sound, display, battery, notifications, windows update, storage, wallpaper...)
+  "turn on do not disturb" / "battery saver" (opens the right settings page)
+  "empty the recycle bin" (say "yes, delete")   "put the PC to sleep"   "restart the computer"
+
+WINDOWS AND APPS
+  "close Chrome"   "force close Excel" / "Chrome is not responding" (asks first)   "minimise WhatsApp"   "maximise Excel"
+  "put Chrome on the left and Excel on the right"   "minimise all"   "new desktop" / "next desktop"
+  "which apps are open"   "open my latest Excel file" / "open my last PDF" / "open the latest quotation"
+
+CHROME AND WEB
+  "directions to Radisson Blu Vizag"   "show Gajuwaka on the map"   "search marigold garland on Amazon"
+  (also Flipkart, Wikipedia, Pinterest, IndiaMART, Justdial, Meesho, Google Images, news)
+  "go to the YouTube tab"   "bookmark this page"   "open bookmarks"   "open history"   "browser downloads"
+  "incognito window"   "search vizag decor, then open the second result"   "summarize this page"
+
+MUSIC AND MEDIA
+  "play national anthem on YouTube"  "play Ilayaraja hits on Spotify"  "play AR Rahman on YouTube Music"
+  "play my Telugu melodies playlist"   "pause"  "next song"  "volume up"
+  YouTube: "mute the video"  "full screen video"  "forward" / "rewind"  "captions"  "skip the ad"
+  "take control and cast this tab to the TV"   "like this video"
+
+FILES BY VOICE
+  "create a folder called Radisson Haldi on desktop"   "put today's photos in Radisson Haldi folder"
+  "move the Radisson quotation to desktop"   "copy the GST bill to documents"   "rename the Radisson quotation to Radisson final"
+  "zip the Radisson folder"   "delete the old haldi quotation pdf" (goes to Recycle Bin; say "yes, delete")
+  "undo the move"
+
+EMAIL AND CALENDAR (Gmail must be connected: Menu > Connect Gmail and Google Calendar)
+  "email Ravi about the Haldi quotation"  ("save email of Ravi as ravi@gmail.com" first)
+  "reply to the latest email saying thanks, we'll confirm tomorrow"   "reply to the latest mail from Radisson"
+  She writes it, shows it, and sends only after you say "yes".
+  "add Radisson meeting to my calendar tomorrow at 11 am" - opens Google Calendar filled in; click Save.

@@ -1,0 +1,56 @@
+LALITHA <-> YOUR BILLING APP (app.bbhargav.com)  -  API TO ADD
+==============================================================
+Lalitha only READS from your billing app. Add these 3 small endpoints to your app (any language).
+Give this file to Claude (or your developer) and say: "add this API to my billing app".
+
+SECURITY
+- Every request has the header:   Authorization: Bearer <API_KEY>
+- Create one long random API key in your app's settings (32+ characters), store it hashed on the server,
+  and reject anything else with HTTP 401.
+- HTTPS only. Read-only. Add a simple rate limit (e.g. 60 requests/minute).
+- In Lalitha: say "connect my billing app" (or Menu > Connect billing app), enter the address and the key.
+  The key is kept in Windows Credential Manager / Mac Keychain.
+
+ENDPOINTS (all GET, JSON, amounts in rupees as numbers, dates YYYY-MM-DD)
+
+1) GET /api/lalitha/summary?period=today|yesterday|week|month|last_month
+   {
+     "period": "month",
+     "sales_total": 245000,      // total invoiced in the period
+     "invoices_count": 18,
+     "paid_total": 180000,       // money received in the period
+     "pending_total": 65000      // unpaid balance of invoices from the period
+   }
+
+2) GET /api/lalitha/invoices?status=unpaid|paid|all&q=<text>&limit=50
+   q searches invoice number, customer name and phone.
+   [
+     {
+       "id": "inv_123",
+       "number": "LED-1023",
+       "customer": "Ravi Kumar",
+       "phone": "9876543210",
+       "date": "2026-11-20",
+       "due_date": "2026-12-05",
+       "total": 59000,
+       "paid": 30000,
+       "balance": 29000,
+       "status": "partly paid",          // paid | unpaid | partly paid | cancelled
+       "url": "https://www.app.bbhargav.com/invoices/inv_123"   // link the customer can open (optional)
+     }
+   ]
+   Sort by due date, oldest first. "unpaid" = balance > 0.
+
+3) GET /api/lalitha/customers?q=<text>&limit=20      (optional, for later)
+   [ { "id": "c_1", "name": "Ravi Kumar", "phone": "9876543210", "total_billed": 120000, "balance": 29000 } ]
+
+WHAT LALITHA DOES WITH IT
+- "pending payments"            -> list of unpaid invoices and the total
+- "send payment reminders"      -> polite WhatsApp reminder drafts, one click each (she never sends money data elsewhere)
+- "sales today / this week / this month / last month"
+- "find invoice 1023" / "find invoice for Ravi"
+- The 7:30 pm business report includes today's sales, collections and pending payments.
+Privacy: billing answers are spoken aloud only after your voice or security PIN is confirmed (voice-signed commands).
+
+TEST
+curl -H "Authorization: Bearer YOUR_KEY" "https://www.app.bbhargav.com/api/lalitha/summary?period=today"

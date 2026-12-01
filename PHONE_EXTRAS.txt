@@ -1,0 +1,46 @@
+LALITHA ON YOUR iPHONE AND APPLE WATCH - EXTRA SETUP (all free)
+================================================================
+Your PIN is shown when you say "phone access". Below, <PC> means the address it shows,
+for example http://192.168.1.5:8765  (or the Tailscale address, see step 2).
+
+1. PUSH ALERTS (intruder, night watch, business report, emergencies, wishes)
+   a. On the PC say: "set up phone alerts". A topic like lalitha-1a2b3c4d5e6f appears.
+   b. iPhone: install "ntfy" from the App Store, open it, tap +, type that topic, Subscribe.
+   c. You'll get a test alert. Alerts go through the free ntfy.sh service; the topic is a random secret.
+      Intruder/night-watch photos are attached; to send text only, set "push_photos": false in config.json.
+
+2. USE LALITHA AWAY FROM HOME (private, free)
+   a. Install "Tailscale" on the PC (tailscale.com/download) and on the iPhone (App Store).
+   b. Sign in on both with the same Google account. Keep Tailscale on.
+   c. On the PC say "remote access" - she shows an address like http://100.x.y.z:8765.
+   d. On the iPhone open that address in Safari, enter the PIN, Share > Add to Home Screen.
+      Now the phone app, alerts and Apple Watch work on mobile data too. Only your own devices can reach it.
+
+3. APPLE WATCH / SIRI: "ASK LALITHA"
+   iPhone > Shortcuts > + > name it "Ask Lalitha":
+   a. Add "Dictate Text" (Language: English, Stop listening: After pause).
+   b. Add "Get Contents of URL":  URL  <PC>/api/shortcut   Method POST
+      Headers: X-Lalitha-PIN = your PIN
+      Request Body: JSON, field  text = Dictated Text
+   c. Add "Show Result" (or "Speak Text") with Contents of URL.
+   d. Tap (i) > Show on Apple Watch. Now raise your wrist: "Hey Siri, Ask Lalitha" - "what's on tomorrow".
+   Add field  speak = true  to make her also answer out loud on the PC.
+
+4. VOICE NOTE TO TASKS
+   In the phone app: PC tab > "Voice note to tasks" and pick a recording (Voice Memos > Share > Save to Files first),
+   or make a Shortcut: "Record Audio" > "Get Contents of URL" <PC>/api/upload/voice, POST,
+   Header X-Lalitha-PIN = your PIN, Request Body: File = Recorded Audio.
+   She turns it into reminders, notes and customer leads.
+
+5. SCAN A BILL
+   Phone app: PC tab > "Scan a bill" > take the photo. She logs vendor, date, total and category in
+   Documents\Lalitha Expenses\Expenses.xlsx (photo kept in the Bills folder).
+
+6. VENUE REMINDERS ("when I arrive at Radisson")
+   Shortcuts > Automation > + > Arrive > choose the venue location > Run Immediately:
+   "Get Contents of URL" <PC>/api/arrived, POST, Header X-Lalitha-PIN, JSON field  place = Radisson Blu
+   then "Show Notification" with Contents of URL.
+   Or in the phone app: PC tab > "I'm at a venue" > I'm here.
+   Add notes by voice: "when I'm at Radisson remind me to check the generator".
+
+Works while the PC is on and Lalitha is running.

@@ -1,0 +1,97 @@
+LALITHA 3.1 - WHAT'S NEW AND WHAT TO SAY
+========================================
+Everything is free. Say "Hey Jarvis", wait for the beep, then speak. Or type it in the chat box.
+
+IRON MAN WIDGET
+---------------
+- Suit-up startup: a cinematic systems check when Lalitha starts (click to skip).
+- Mini-HUD ring around the reactor: time, battery arc, next event, unread mail.
+- Right-click the reactor: quick-action wheel (Talk, HUD, Brief, Snap, People, Scan, Lock, Chat).
+- Voice wave while you talk + live captions of her answers under the reactor.
+- Glass panel: glowing edge, rounded corners, slides in.
+- Menu > Widget style: theme colours (Arc Reactor cyan, Iron Man red-gold, Lalitha maroon, Stealth white),
+  compact or full (reactor + info card), desktop info card, dock to any corner, captions on/off.
+  Say: "change theme to iron man"  "full widget"  "compact widget"  "desktop card on"  "dock the widget top left"
+- Drag the reactor near a screen edge and it snaps there and remembers the spot.
+- HUD 2.0 ("hud mode"): holographic rings, event radar (30 days), mail and reminders, gold/flower/news ticker.
+- HUD on your TV or second screen: "show the hud on the tv" (connect the TV by HDMI, or Windows key + K).
+- Power monitor: battery ring on the reactor; warns at 20/15/10/5% and calms the animation to save power.
+
+PERSONALITY
+-----------
+"you there?"  "status report"  "tell me a joke"  "thanks"  "call me sir" / "call me boss" / "call me Bhargav"
+"personality witty" / "personality normal"
+
+TELUGU AND TRANSLATION
+----------------------
+"telugu voice on"  - speak Telugu or Telugu-English mix; she understands (first time downloads ~480 MB).
+"start translator" (Telugu) / "start translator in hindi" - speak English, she says it in Telugu;
+   speak Telugu, she says it in English. "stop translator" to end.
+"how do you say thank you for coming in telugu"
+
+CALL ASSISTANT
+--------------
+Put the phone on speaker near the PC. "start call notes" ... "stop call notes".
+She writes a summary, what was agreed, a to-do list, and sets reminders for tasks with a date.
+Saved in Documents\Lalitha Call Notes. Please tell the other person you're taking notes.
+
+PHOTOS, DECOR, INSTAGRAM, DOCUMENTS
+-----------------------------------
+"index my photos" (learns your Pictures, Desktop, Downloads; runs when the PC is idle)
+"add photo folder D:\Events"
+"find photos of yellow haldi stage"  "show me marigold mandap pictures"   (opens a numbered contact sheet)
+"instagram post for the radisson haldi"  "instagram post with photos 1, 3 and 5"  "instagram post from the copied photo"
+   -> 1080x1350 photos with your logo, caption + Telugu line + hashtags (copied), best time to post.
+"decor ideas for a pastel birthday for a 5 year old, budget 40,000"  (uses your price list; saved in Documents\Lalitha Decor Ideas)
+"explain the radisson agreement"  or copy a file in File Explorer and say "explain the copied document"
+   -> summary, key points, WATCH OUT clauses, questions to ask. Then ask: "what does the agreement say about cancellation".
+
+SECURITY
+--------
+"intruder alert on" (after "learn my face") - stranger at the PC: photo, lock, iPhone alert.
+"night watch on" / "guard the house tonight" - camera watches the room; movement = photo + iPhone alert.
+"run diagnostics" - antivirus, firewall, new Wi-Fi devices, disk, memory, battery, backup, AI core.
+"set my security pin to 4712" - spoken shutdown, money and security-off commands need your voice (voice ID) or this PIN.
+Emergency: "add emergency contact Amma 98765 43210", then "emergency protocol" -> 10 second countdown (say "cancel
+   emergency"), then alarm + WhatsApp message with your location to your contacts + iPhone alert. In danger, dial 112.
+iPhone alerts: "set up phone alerts" (free ntfy app). Away from home: "remote access" (free Tailscale).
+
+BUSINESS
+--------
+"prepare for the radisson wedding" - mission brief: countdown, weather, checklist, timeline reminders.
+"add team member Ravi 98765 43210 florist"  "list my team"  "send tomorrow's job sheet to the team"
+"business report" (also automatic at 7:30 pm)  "check competitors"  "watch competitor www.example.com"
+"watch competitor instagram somedecorpage"
+"Ravi's birthday is 12 March" - wishes drafted on the day (wedding anniversaries from past weddings too).
+"any birthdays today" / "birthdays this week"
+"scan the copied bill" or Phone > PC > Scan a bill  ->  Documents\Lalitha Expenses\Expenses.xlsx
+"expenses this month"  "expenses last month"
+"marigold price today 450 per kg"  "flower prices"  "gold rate"  "market update"
+"when i'm at radisson remind me to check the generator"  (with the iPhone arrival shortcut, see PHONE_EXTRAS.txt)
+Billing app (app.bbhargav.com): "connect my billing app", then "pending payments", "sales today", "sales this month",
+   "find invoice 1023", "send payment reminders".  Developer details: BILLING_API_SPEC.txt
+
+HANDS-FREE PC
+-------------
+Chain commands: "open chrome, search vizag wedding decor, then open the second result"
+"search <anything>" searches Google ("find ..." still finds files on the PC).
+"open the third result"  "summarize this page"  "read this page"
+Wake-up protocol: "wake up protocol at 6:30 am" (lights, volume, briefing, music, "All systems ready").
+
+ECHO SHOW 11 / ALEXA  (setup: ECHO_SHOW_SETUP.txt, or say "connect lalitha to alexa")
+--------------------
+"Alexa, open my Lalitha" (dashboard on the Echo screen)   "Alexa, ask my Lalitha what's on tomorrow"
+"Alexa, ask my Lalitha for updates"   Lalitha announces important alerts on your Echos ("echo alerts off" to stop).
+Say to Lalitha: "announce dinner is ready"  "echo volume 5"  "play old Telugu songs on echo"  "stop the echo"
+"show the dashboard on echo"  "repeat to Alexa"
+
+PHONE APP - new PC tab
+----------------------
+Battery/CPU/memory, Lock, Screenshot, live Camera view, volume, play/pause, Speak on PC, Diagnostics,
+Find my files (open or download), Scan a bill, Voice note to tasks, I'm at a venue (checklist),
+Intruder alert / Night watch switches and photos, open apps, Shut down (asks twice), Emergency alert (asks twice).
+
+ON THIS PC (8 GB RAM)
+---------------------
+Telugu voice, translator and photo search each use extra memory. Turn on only what you use.
+The offline AI is slower; with the free Gemini key, writing tasks take seconds.

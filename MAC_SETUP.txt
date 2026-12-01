@@ -1,0 +1,25 @@
+LALITHA ON YOUR MACBOOK PRO (M2)
+================================
+1. Copy the whole Lalitha folder (from the zip) to your Mac, e.g. into Documents.
+2. Right-click install_mac.command > Open > Open (first time macOS asks because it's downloaded).
+   It installs Python 3.11, Ollama, the right AI model for your Mac's memory (8 GB -> gemma3:4b,
+   16 GB or more -> gemma3:12b, smarter), and everything else. 15-30 minutes, mostly downloading.
+3. When Lalitha starts, macOS asks for permissions. Click OK / Allow for each:
+   - Microphone ............ "Hey Jarvis", voice commands, dictation, voice ID
+   - Screen Recording ...... read the screen, click on things, screen watcher
+     (System Settings > Privacy & Security > Screen & System Audio Recording > turn on "python3.11")
+   - Accessibility ......... voice control: scroll, type, click, shortcuts, dictation
+     (System Settings > Privacy & Security > Accessibility > + > add .venv/bin/python from the Lalitha folder)
+   - Camera ................ only if you turn on face recognition or gestures
+   After giving Screen Recording / Accessibility, quit Lalitha (Menu > ... or close the Terminal window)
+   and start it again from the Desktop "Lalitha" icon.
+4. Shortcut on Mac: Option+Space opens the chat panel.
+
+SHARE CUSTOMERS, CHATS AND MEMORY WITH THE WINDOWS PC
+------------------------------------------------------
+Install "Google Drive for desktop" (free) on both computers and sign in with the same Google account.
+Then in Settings (config.json) on BOTH computers set:
+   Windows:  "shared_folder": "G:\\My Drive\\Lalitha Shared"     (use your Drive letter)
+   Mac:      "shared_folder": "~/Library/CloudStorage/GoogleDrive-YOUR@gmail.com/My Drive/Lalitha Shared"
+Restart Lalitha on both. Customers, events, prices, notes, chats and memory are then the same on both.
+Tip: avoid editing the same customer on both computers at the same minute.

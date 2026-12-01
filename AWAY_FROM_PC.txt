@@ -1,0 +1,46 @@
+USE YOUR OFFICE PC FROM HOME (or anywhere)  -  free
+===================================================
+WHAT YOU CAN DO FROM YOUR iPHONE (Lalitha app > PC tab, or just ask in Chat)
+- Get any file: "send me the Radisson quotation", "send me the last 3 photos", "send me a screenshot"
+  or Browse PC files > open folders and drives > Get (download), Print, or "Zip and download" a whole folder.
+- Webcam: "Webcam photo" / "3 webcam photos" (or say "send me a webcam photo", "who is at my PC").
+  Live camera view: PC tab > Camera. Photos are kept in Pictures\Lalitha Security\Remote.
+- See and control the screen: PC tab > Control screen. Tap the picture to click (switch Tap to Double/Right),
+  type text, Enter/Back/Esc/Tab, scroll, Start menu. Turn off anytime by saying "remote control off" at the PC.
+- Clipboard: "Get PC clipboard" / "Send to PC clipboard".
+- Lock, Shut down (asks twice), volume, Speak on PC, Diagnostics, Intruder alert, Night watch.
+- "what is my PC doing" / "is anyone using my PC" - idle time, battery, what's on screen.
+- Push alerts (ntfy): PC came online, power cut (PC went on battery), intruder, night watch, files ready.
+- Send files to the PC from the phone: PC tab > Send files to PC (they land in Downloads\Lalitha Received).
+
+ONE-TIME SETUP (do this at the office, takes 10 minutes)
+1. Tailscale (free) on the PC and on the iPhone: tailscale.com/download, sign in with the same Google account on both.
+2. On the PC say "remote access". Lalitha shows an address like http://100.x.y.z:8765
+3. On the iPhone (Tailscale switched on), open that address in Safari, enter the PIN, Share > Add to Home Screen.
+   Use this icon everywhere - it works at home, at the office and on mobile data.
+4. Phone alerts: say "set up phone alerts" (free ntfy app).
+
+BEFORE YOU LEAVE THE OFFICE
+- Leave the PC on and signed in (locking with Windows+L is fine - Lalitha keeps working behind the lock screen).
+- Lalitha keeps the PC awake while it's plugged in (say "keep the PC awake" to also stay awake on battery).
+  The screen can still turn off; the PC won't go to sleep.
+- If the PC restarts (Windows Update), Lalitha starts again after someone signs in. To avoid surprises, pause
+  updates or set "Active hours" in Windows Update.
+- The camera light turns on while the webcam is used. People at the office can see it.
+
+SAFETY
+- Only your own devices on your Tailscale account can reach the PC, plus your 4-digit PIN.
+- Shutdown asks twice. Remote screen control can be switched off by voice at the PC.
+
+LIVE WATCH (video + sound, silent on the PC)
+--------------------------------------------
+Phone > Lalitha app > PC tab > "Live watch". You see the webcam and hear the room live.
+Nothing is shown on the PC screen - no beep, no window, no pop-up. "Save photo" keeps a still.
+IMPORTANT: most webcams have a hardware light that turns ON whenever the camera is used. Lalitha
+cannot switch that light off - it is wired to the camera. People near the PC may notice it.
+Only your own Tailscale devices + your PIN can open the live feed.
+
+IF THE CAMERA SAYS "BUSY" OR WON'T OPEN
+- Close the Windows "Camera" app, WhatsApp, Zoom/Meet/Teams or any video call - only one app can use the webcam.
+- Settings > Privacy & security > Camera: "Camera access" ON, and "Let desktop apps access your camera" ON.
+- Then try "learn my face" or "webcam photo" again.

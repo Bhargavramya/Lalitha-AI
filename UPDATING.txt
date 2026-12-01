@@ -1,0 +1,25 @@
+UPDATING LALITHA (free, from your own GitHub)
+=============================================
+After the one-time setup below, getting the newest version is just:
+   say or type:  "update yourself"
+Lalitha downloads the latest code from your GitHub repo, keeps all your data, and restarts.
+   "undo the update"  - go back to the previous version if something's off.
+Menu > v3.1 powers > "Update Lalitha", or phone app > PC tab > "Update Lalitha", do the same.
+
+ONE-TIME SETUP
+1. On github.com create a new repo, e.g. "lalitha", and make it PUBLIC
+   (public only means the code is visible - it has NO passwords or keys in it; your data never goes to GitHub).
+2. Put the Lalitha code files in that repo (the .py, .html, .txt, requirements.txt, installers).
+   Easiest: on the repo page click "Add file" > "Upload files", drag in everything EXCEPT the
+   data, .venv, models, voices, wake folders and config.json (the .gitignore lists these).
+3. In Lalitha say: "set update repo to <your-github-username>/lalitha"
+   (for example: set update repo to Bhargavramya/lalitha)
+Done. From now on, "update yourself" pulls whatever is on the repo's main branch.
+
+WHEN CLAUDE MAKES CHANGES
+- Claude updates the files in the repo (or gives you new files to upload), then you just say "update yourself"
+  on the PC and the Mac. Both pull the same latest code.
+
+WHAT NEVER GETS TOUCHED BY AN UPDATE
+- Your customers, events, chats, memory, prices, notes (data folder), your settings (config.json),
+  the AI models and voices. Only the program files are replaced.
